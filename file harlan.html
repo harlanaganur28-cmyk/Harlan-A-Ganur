@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NADI UMKM — Prototype</title>
+<style>
+:root{--navy:#17365d;--blue:#2563a6;--teal:#0d7b78;--bg:#f4f7fb;--ink:#1f2937;--muted:#667085;--line:#e4eaf1;--white:#fff;--gold:#d89b28;--red:#c2413b;--green:#21845b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#17365d,#0d7b78);color:#fff;padding:22px 4vw 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;max-width:1200px;margin:auto}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:#ffffff22;display:grid;place-items:center;font-weight:800;font-size:20px;border:1px solid #ffffff55}
+h1{font-size:22px;margin:0 0 4px}.tag{font-size:12px;color:#d7e8ef}.user{font-size:12px;background:#ffffff20;border:1px solid #ffffff44;padding:9px 13px;border-radius:30px}
+nav{max-width:1200px;margin:22px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+nav button{border:1px solid #ffffff55;background:#ffffff15;color:#fff;padding:9px 14px;border-radius:9px;cursor:pointer;font-size:13px}
+nav button.active,nav button:hover{background:#fff;color:var(--navy)}
+main{max-width:1200px;margin:24px auto;padding:0 4vw 45px}
+.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:18px}.welcome h2{margin:0 0 5px;font-size:22px}.muted{color:var(--muted);font-size:13px}
+.notice{background:#e8f4f3;color:#145c5a;border:1px solid #cce7e4;padding:10px 13px;border-radius:10px;font-size:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #18324a08}
+.kpi-label{font-size:12px;color:var(--muted)}.kpi{font-size:23px;font-weight:750;margin:9px 0 5px;color:var(--navy)}.kpi-foot{font-size:11px;color:var(--muted)}
+.section{margin-top:20px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section h3{font-size:16px;margin:0}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.barrow{display:grid;grid-template-columns:110px 1fr 85px;align-items:center;gap:10px;margin:13px 0;font-size:12px}.bar{height:9px;background:#edf1f6;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#2563a6,#0d9a91);border-radius:10px}
+.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;background:#e8f4f3;color:#17685f}.warn{background:#fff2dc;color:#96600a}.danger{background:#fdebea;color:#a9322b}
+table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:#667085;font-weight:600;background:#f7f9fc}th,td{padding:11px 9px;border-bottom:1px solid var(--line)}td{vertical-align:middle}
+button.primary{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:600;font-size:12px}
+button.secondary{background:#eef4fa;color:var(--navy);border:1px solid #dbe6f1;border-radius:9px;padding:9px 12px;cursor:pointer;font-size:12px}
+input,select{border:1px solid #d7e0e9;border-radius:8px;padding:10px;font:inherit;font-size:13px;width:100%;background:#fff}
+label{font-size:12px;color:#475467;display:block;margin:10px 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.page{display:none}.page.active{display:block}
+.insight{padding:12px;border-radius:10px;background:#f4f8fc;border-left:3px solid var(--teal);margin:10px 0;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#8a94a3;font-size:11px;margin-top:25px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.welcome{display:block}.user{display:none}}
+@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.kpi{font-size:19px}.barrow{grid-template-columns:80px 1fr 70px}table{font-size:11px}th,td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand"><div class="logo">N</div><div><h1>NADI UMKM</h1><div class="tag">Navigasi Analitik dan Digitalisasi Informasi UMKM</div></div></div>
+  <div class="user">CONTOH PROTOTYPE • DATA SIMULASI</div>
+ </div>
+ <nav>
+  <button class="active" data-page="beranda">Beranda</button>
+  <button data-page="keuangan">Keuangan</button>
+  <button data-page="persediaan">Persediaan</button>
+  <button data-page="analitik">Analitik</button>
+  <button data-page="insight">Insight Usaha</button>
+ </nav>
+</header>
+<main>
+ <div class="notice"><b>Catatan:</b> Ini merupakan prototype demonstrasi dengan data usaha fiktif. Angka dan rekomendasi hanya untuk memperlihatkan alur fungsi, bukan data UMKM nyata atau nasihat keuangan.</div>
+ <section id="beranda" class="page active">
+  <div class="welcome"><div><h2>Selamat datang, Pemilik Usaha!</h2><div class="muted">Ringkasan kondisi usaha • Periode November 2026</div></div><span class="pill">Usaha: Dapur Rasa</span></div>
+  <div class="grid">
+   <div class="card"><div class="kpi-label">Total Pemasukan</div><div class="kpi" id="kpiMasuk">Rp8.450.000</div><div class="kpi-foot">Data simulasi bulan ini</div></div>
+   <div class="card"><div class="kpi-label">Total Pengeluaran</div><div class="kpi" id="kpiKeluar">Rp5.120.000</div><div class="kpi-foot">Biaya tercatat</div></div>
+   <div class="card"><div class="kpi-label">Estimasi Selisih</div><div class="kpi" id="kpiSelisih">Rp3.330.000</div><div class="kpi-foot">Pemasukan dikurangi pengeluaran</div></div>
+   <div class="card"><div class="kpi-label">Produk Perlu Dicek</div><div class="kpi">2 produk</div><div class="kpi-foot">Stok mencapai batas minimum</div></div>
+  </div>
+  <div class="two section">
+   <div class="card"><div class="section-head"><h3>Ringkasan pemasukan</h3><span class="muted">Simulasi</span></div>
+    <div class="barrow"><span>Minggu 1</span><div class="bar"><span style="width:55%"></span></div><b>Rp1,2 jt</b></div>
+    <div class="barrow"><span>Minggu 2</span><div class="bar"><span style="width:72%"></span></div><b>Rp1,6 jt</b></div>
+    <div class="barrow"><span>Minggu 3</span><div class="bar"><span style="width:85%"></span></div><b>Rp1,9 jt</b></div>
+    <div class="barrow"><span>Minggu 4</span><div class="bar"><span style="width:100%"></span></div><b>Rp2,2 jt</b></div>
+   </div>
+   <div class="card"><div class="section-head"><h3>Perlu diperhatikan</h3><span class="pill warn">2 pemberitahuan</span></div>
+    <div class="insight">Persediaan <b>kemasan makanan</b> tersisa 8 unit. Periksa kebutuhan sebelum melakukan pembelian.</div>
+    <div class="insight">Pengeluaran bahan baku meningkat pada minggu keempat. Periksa kembali catatan pembelian dan harga pemasok.</div>
+   </div>
+  </div>
+ </section>
+ <section id="keuangan" class="page">
+  <div class="welcome"><div><h2>Catatan Keuangan</h2><div class="muted">Catat pemasukan dan pengeluaran usaha secara sederhana.</div></div></div>
+  <div class="two">
+   <div class="card"><h3>Tambah transaksi</h3>
+    <div class="formgrid">
+     <div><label>Jenis transaksi</label><select id="jenis"><option value="masuk">Pemasukan</option><option value="keluar">Pengeluaran</option></select></div>
+     <div><label>Tanggal</label><input type="date" id="tanggal"></div>
+     <div><label>Keterangan</label><input id="keterangan" placeholder="Contoh: Penjualan nasi ayam"></div>
+     <div><label>Nominal (Rp)</label><input id="nominal" type="number" min="1" placeholder="Contoh: 150000"></div>
+    </div><p><button class="primary" onclick="tambahTransaksi()">Simpan transaksi</button></p>
+    <div class="muted">Masukkan transaksi sesuai bukti atau catatan usaha. Hindari memasukkan data pribadi yang tidak diperlukan.</div>
+   </div>
+   <div class="card"><h3>Ringkasan saat ini</h3><div class="kpi" id="ringkasMasuk">Rp8.450.000</div><div class="muted">Total pemasukan</div><div class="kpi" id="ringkasKeluar">Rp5.120.000</div><div class="muted">Total pengeluaran</div></div>
+  </div>
+  <div class="card section"><h3>Riwayat transaksi</h3><table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Nominal</th></tr></thead><tbody id="daftarTransaksi">
+   <tr><td>03/11/2026</td><td>Penjualan harian</td><td><span class="pill">Pemasukan</span></td><td>Rp1.250.000</td></tr>
+   <tr><td>04/11/2026</td><td>Pembelian bahan baku</td><td><span class="pill danger">Pengeluaran</span></td><td>Rp450.000</td></tr>
+   <tr><td>05/11/2026</td><td>Penjualan harian</td><td><span class="pill">Pemasukan</span></td><td>Rp980.000</td></tr>
+  </tbody></table></div>
+ </section>
+ <section id="persediaan" class="page">
+  <div class="welcome"><div><h2>Pengelolaan Persediaan</h2><div class="muted">Pantau stok produk atau bahan baku dan batas minimum.</div></div></div>
+  <div class="card">
+   <div class="section-head"><h3>Daftar persediaan</h3><button class="secondary" onclick="tambahStok()">+ Tambah stok simulasi</button></div>
+   <table><thead><tr><th>Nama barang</th><th>Stok tersedia</th><th>Batas minimum</th><th>Status</th></tr></thead><tbody id="stokBody">
+    <tr><td>Beras</td><td>18 kg</td><td>10 kg</td><td><span class="pill">Aman</span></td></tr>
+    <tr><td>Ayam</td><td>6 kg</td><td>5 kg</td><td><span class="pill warn">Menipis</span></td></tr>
+    <tr><td>Kemasan makanan</td><td>8 unit</td><td>20 unit</td><td><span class="pill danger">Perlu dicek</span></td></tr>
+    <tr><td>Minyak goreng</td><td>12 liter</td><td>8 liter</td><td><span class="pill">Aman</span></td></tr>
+   </tbody></table>
+  </div>
+  <div class="insight">Fitur pengembangan: pengguna dapat menambah barang, mencatat barang masuk/keluar, dan mengatur batas minimum sesuai kebutuhan masing-masing usaha.</div>
+ </section>
+ <section id="analitik" class="page">
+  <div class="welcome"><div><h2>Analitik Usaha</h2><div class="muted">Ubah catatan menjadi ringkasan yang mudah dibaca.</div></div></div>
+  <div class="grid">
+   <div class="card"><div class="kpi-label">Transaksi tercatat</div><div class="kpi">86</div><div class="kpi-foot">Contoh satu periode</div></div>
+   <div class="card"><div class="kpi-label">Produk terlaris</div><div class="kpi">Nasi Ayam</div><div class="kpi-foot">Berdasarkan jumlah penjualan simulasi</div></div>
+   <div class="card"><div class="kpi-label">Rata-rata pemasukan harian</div><div class="kpi">Rp281 rb</div><div class="kpi-foot">Ilustrasi 30 hari</div></div>
+   <div class="card"><div class="kpi-label">Selisih pemasukan-pengeluaran</div><div class="kpi">Rp3,33 jt</div><div class="kpi-foot">Bukan laba bersih akuntansi</div></div>
+  </div>
+  <div class="card section"><h3>Contoh pembacaan data</h3>
+   <p class="muted">Penjualan simulasi meningkat dari minggu pertama ke minggu keempat. Sebelum mengambil keputusan, pemilik usaha perlu memeriksa apakah kenaikan pemasukan juga diikuti kenaikan biaya bahan baku, biaya operasional, dan jumlah produk terjual.</p>
+   <div class="insight">Analitik NADI bertujuan membantu pemilik usaha memahami pola data, bukan menjamin peningkatan omzet atau keuntungan.</div>
+  </div>
+ </section>
+ <section id="insight" class="page">
+  <div class="welcome"><div><h2>Insight dan Rekomendasi</h2><div class="muted">Saran berbasis aturan sederhana dan data yang dimasukkan pengguna.</div></div></div>
+  <div class="card">
+   <div class="insight"><b>1. Persediaan mendekati batas minimum</b><br>Kemasan makanan berada di bawah batas minimum simulasi. Periksa stok fisik dan jadwal pemasok sebelum membuat pesanan.</div>
+   <div class="insight"><b>2. Periksa perubahan biaya</b><br>Pengeluaran bahan baku pada minggu keempat terlihat lebih tinggi. Bandingkan jumlah pembelian, harga satuan, dan volume produksi.</div>
+   <div class="insight"><b>3. Evaluasi harga jual</b><br>Pastikan harga jual telah mempertimbangkan biaya bahan baku, kemasan, tenaga kerja, dan biaya operasional yang relevan.</div>
+   <div class="insight"><b>4. Jaga konsistensi pencatatan</b><br>Catat transaksi pada hari yang sama agar ringkasan yang dihasilkan lebih mendekati kondisi usaha sebenarnya.</div>
+  </div>
+  <div class="card section"><h3>Prinsip rekomendasi NADI</h3>
+   <ul class="muted"><li>Setiap saran harus menunjukkan data pemicunya.</li><li>Pengguna tetap memeriksa konteks dan menentukan keputusan.</li><li>Jika data belum lengkap, sistem menampilkan peringatan dan tidak membuat kesimpulan berlebihan.</li></ul>
+  </div>
+ </section>
+ <footer>Prototype konseptual NADI UMKM • Versi demonstrasi • Data seluruhnya simulasi</footer>
+</main>
+<script>
+const rupiah=n=>'Rp'+Number(n).toLocaleString('id-ID');
+let masuk=8450000, keluar=5120000;
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active');
+}));
+function refresh(){
+ document.getElementById('kpiMasuk').textContent=rupiah(masuk);
+ document.getElementById('kpiKeluar').textContent=rupiah(keluar);
+ document.getElementById('kpiSelisih').textContent=rupiah(masuk-keluar);
+ document.getElementById('ringkasMasuk').textContent=rupiah(masuk);
+ document.getElementById('ringkasKeluar').textContent=rupiah(keluar);
+}
+function tambahTransaksi(){
+ const jenis=document.getElementById('jenis').value, ket=document.getElementById('keterangan').value.trim(), nom=Number(document.getElementById('nominal').value), tgl=document.getElementById('tanggal').value;
+ if(!ket||!nom||nom<1||!tgl){alert('Lengkapi tanggal, keterangan, dan nominal dengan benar.');return}
+ if(jenis==='masuk')masuk+=nom;else keluar+=nom;
+ const tr=document.createElement('tr');
+ const d=new Date(tgl+'T00:00:00').toLocaleDateString('id-ID');
+ tr.innerHTML=`<td>${d}</td><td></td><td><span class="pill ${jenis==='keluar'?'danger':''}">${jenis==='masuk'?'Pemasukan':'Pengeluaran'}</span></td><td>${rupiah(nom)}</td>`;
+ tr.children[1].textContent=ket;
+ document.getElementById('daftarTransaksi').prepend(tr);refresh();
+ document.getElementById('keterangan').value='';document.getElementById('nominal').value='';
+ alert('Transaksi ditambahkan pada demonstrasi ini. Data tidak tersimpan permanen.');
+}
+function tambahStok(){
+ const nama=prompt('Nama barang yang ingin ditambahkan:');if(!nama)return;
+ const jumlah=prompt('Jumlah stok (contoh: 10 unit):');if(!jumlah)return;
+ const batas=prompt('Batas minimum (contoh: 3 unit):');if(!batas)return;
+ const tr=document.createElement('tr');const status='Data baru';
+ [nama,jumlah,batas,status].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===3){const s=document.createElement('span');s.className='pill';s.textContent=v;td.textContent='';td.appendChild(s)}tr.appendChild(td)});
+ document.getElementById('stokBody').appendChild(tr);
+}
+refresh();
+</script>
+</body>
+</html>
